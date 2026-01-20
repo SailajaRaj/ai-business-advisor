@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Business Advisor</title>
+</head>
+<body>
+
+  <h1>AI Local Business Growth Advisor</h1>
+
+  <label>Business Type:</label><br>
+  <input id="business_type"><br><br>
+
+  <label>Monthly Budget:</label><br>
+  <input id="budget"><br><br>
+
+  <label>Goal:</label><br>
+  <input id="goal"><br><br>
+
+  <button onclick="getAdvice()">Get Growth Plan</button>
+
+  <h3>AI Advice:</h3>
+  <p id="result"></p>
+
+  <script>
+    async function getAdvice() {
+      const businessType = document.getElementById("business_type").value;
+      const budget = document.getElementById("budget").value;
+      const goal = document.getElementById("goal").value;
+
+      const response = await fetch("http://127.0.0.1:8000/get-advice", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          business_type: businessType,
+          budget: budget,
+          goal: goal
+        })
+      });
+
+      const data = await response.json();
+      document.getElementById("result").innerText = data.advice;
+    }
+  </script>
+
+</body>
+</html>
